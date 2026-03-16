@@ -1,0 +1,21 @@
+bundle:
+  name: telco_sdp_demo
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog name
+  schema:
+    description: Target schema for pipeline tables
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://fevm-att-log-anomaly.cloud.databricks.com
+    variables:
+      catalog: att_log_anomaly_catalog
+      schema: sdp_demo

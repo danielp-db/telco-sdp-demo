@@ -1,0 +1,13 @@
+resources:
+  pipelines:
+    telco_customer_pipeline:
+      name: "[SDP Demo] telco_customer_pipeline"
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      development: true
+      libraries:
+        - glob:
+            include: ../src/telco_customer_pipeline/transformations/**
+      configuration:
+        raw_data_path: "/Volumes/${var.catalog}/${var.schema}/raw_data"

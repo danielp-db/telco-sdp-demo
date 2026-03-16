@@ -1,0 +1,14 @@
+resources:
+  jobs:
+    telco_network_job:
+      name: "[SDP Demo] telco_network_job"
+      trigger:
+        table_update:
+          table_names:
+            - ${var.catalog}.${var.schema}.silver_customers
+          condition: ANY_UPDATED
+          min_time_between_triggers_seconds: 60
+      tasks:
+        - task_key: run_network_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.telco_network_pipeline.id}
